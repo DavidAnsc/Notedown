@@ -1,0 +1,57 @@
+name: NotesLatex
+options:
+  bundleIdPrefix: com.davidan
+  deploymentTarget:
+    macOS: "26.0"
+  indentWidth: 2
+  tabWidth: 2
+  usesTabs: false
+packages:
+  SwiftMath:
+    url: https://github.com/mgriebling/SwiftMath
+    from: 1.7.0
+targets:
+  NotesLatex:
+    type: application
+    platform: macOS
+    sources:
+      - NotesLatex
+    dependencies:
+      - package: SwiftMath
+    info:
+      path: NotesLatex/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleDisplayName: Notedown
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        PRODUCT_NAME: Notedown
+        PRODUCT_MODULE_NAME: NotesLatex
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidan.NotesLatex
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: 325D1205E873EF2D978B570EB90F671EF7AD0475
+        DEVELOPMENT_TEAM: SHFCNHD3N2
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  NotesLatexTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - NotesLatexTests
+    dependencies:
+      - target: NotesLatex
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Notedown.app/Contents/MacOS/Notedown
+schemes:
+  NotesLatex:
+    build:
+      targets:
+        NotesLatex: all
+    test:
+      targets:
+        - NotesLatexTests

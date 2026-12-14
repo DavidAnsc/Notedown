@@ -1,0 +1,500 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00923E9E04BD1484EE321382 /* MarkdownRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD41AAECBA0B1C0EA2557B0D /* MarkdownRules.swift */; };
+		13AA06E58F5A806AE7F6C61B /* MarkdownRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 749FE2E7FD2AD170B279EF44 /* MarkdownRulesTests.swift */; };
+		23D77FAA117F683B662933BF /* NotesLatexApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3C86FAC05CF06D687E1DD2 /* NotesLatexApp.swift */; };
+		2A7354402FF9DC41C4B0BEA3 /* OutlineReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65A77D670C5BDE7093699A4C /* OutlineReaderTests.swift */; };
+		6512708BC685481919E79F68 /* OutlinePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 954637CF590DD372C2582657 /* OutlinePanel.swift */; };
+		6B241F955C3F2314921397D1 /* OutlineReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0364908003470FE9A1418EC4 /* OutlineReader.swift */; };
+		8185130E3CF0027E05B57795 /* SwiftMath in Frameworks */ = {isa = PBXBuildFile; productRef = 1197AA6FF2CDF3D3EA6907BC /* SwiftMath */; };
+		8B52CF083FB5FBC0C7034266 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0D253BBA929E1E729AC71DBF /* AppIcon.icon */; };
+		A323854AF231FAF4E1D77949 /* LatexLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E0C1A998DD9BB9C50B41C4 /* LatexLocator.swift */; };
+		A3DB7891F60B7A3C3A513A2D /* LatexLocatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504AEE91E7BDE77A7DA2C07F /* LatexLocatorTests.swift */; };
+		B3D765023806C33BDC5D27A9 /* NotesWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5642C0CCF47E75679F259F6A /* NotesWatcher.swift */; };
+		D72744E19F09BDA0AFAC3CE4 /* LatexRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD8919DAED39DD6E2B2A49AD /* LatexRenderer.swift */; };
+		DE23F7D45F1F9CCC373B52F2 /* OverlayPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD2A1E7EC5B07B0B961190D /* OverlayPanel.swift */; };
+		F86E1AF7090F1067B77BA80A /* MarkdownFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E32958FE3C4A093E832AEDEE /* MarkdownFormatter.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7F390EC1983F43344F5F5D0F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D660EEE9C4F17FE16F0A8287 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8CEE461CE3972FD3F99F9F8E;
+			remoteInfo = NotesLatex;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0364908003470FE9A1418EC4 /* OutlineReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutlineReader.swift; sourceTree = "<group>"; };
+		0D253BBA929E1E729AC71DBF /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		504AEE91E7BDE77A7DA2C07F /* LatexLocatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatexLocatorTests.swift; sourceTree = "<group>"; };
+		5642C0CCF47E75679F259F6A /* NotesWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesWatcher.swift; sourceTree = "<group>"; };
+		65A77D670C5BDE7093699A4C /* OutlineReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutlineReaderTests.swift; sourceTree = "<group>"; };
+		749FE2E7FD2AD170B279EF44 /* MarkdownRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownRulesTests.swift; sourceTree = "<group>"; };
+		74E0C1A998DD9BB9C50B41C4 /* LatexLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatexLocator.swift; sourceTree = "<group>"; };
+		954637CF590DD372C2582657 /* OutlinePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutlinePanel.swift; sourceTree = "<group>"; };
+		A35C5D7F672E1199D8DE363B /* NotesLatexTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NotesLatexTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BAF46649B7DE41CE94ED39A2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BD41AAECBA0B1C0EA2557B0D /* MarkdownRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownRules.swift; sourceTree = "<group>"; };
+		BD8919DAED39DD6E2B2A49AD /* LatexRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatexRenderer.swift; sourceTree = "<group>"; };
+		CA3C86FAC05CF06D687E1DD2 /* NotesLatexApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesLatexApp.swift; sourceTree = "<group>"; };
+		CFE2EE64AB2EB73533994590 /* Notedown.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Notedown.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DAD2A1E7EC5B07B0B961190D /* OverlayPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayPanel.swift; sourceTree = "<group>"; };
+		E32958FE3C4A093E832AEDEE /* MarkdownFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownFormatter.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9415860EC383F9961C3628CE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8185130E3CF0027E05B57795 /* SwiftMath in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0E4C103A7ABB4F654A326446 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CFE2EE64AB2EB73533994590 /* Notedown.app */,
+				A35C5D7F672E1199D8DE363B /* NotesLatexTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		434A76120274215710C87D7C /* NotesLatexTests */ = {
+			isa = PBXGroup;
+			children = (
+				504AEE91E7BDE77A7DA2C07F /* LatexLocatorTests.swift */,
+				749FE2E7FD2AD170B279EF44 /* MarkdownRulesTests.swift */,
+				65A77D670C5BDE7093699A4C /* OutlineReaderTests.swift */,
+			);
+			path = NotesLatexTests;
+			sourceTree = "<group>";
+		};
+		ADC47EA9EB608ADEE1D5B118 /* NotesLatex */ = {
+			isa = PBXGroup;
+			children = (
+				0D253BBA929E1E729AC71DBF /* AppIcon.icon */,
+				BAF46649B7DE41CE94ED39A2 /* Info.plist */,
+				74E0C1A998DD9BB9C50B41C4 /* LatexLocator.swift */,
+				BD8919DAED39DD6E2B2A49AD /* LatexRenderer.swift */,
+				E32958FE3C4A093E832AEDEE /* MarkdownFormatter.swift */,
+				BD41AAECBA0B1C0EA2557B0D /* MarkdownRules.swift */,
+				CA3C86FAC05CF06D687E1DD2 /* NotesLatexApp.swift */,
+				5642C0CCF47E75679F259F6A /* NotesWatcher.swift */,
+				954637CF590DD372C2582657 /* OutlinePanel.swift */,
+				0364908003470FE9A1418EC4 /* OutlineReader.swift */,
+				DAD2A1E7EC5B07B0B961190D /* OverlayPanel.swift */,
+			);
+			path = NotesLatex;
+			sourceTree = "<group>";
+		};
+		C41B6FF7A0964ABAB8FB8A2F = {
+			isa = PBXGroup;
+			children = (
+				ADC47EA9EB608ADEE1D5B118 /* NotesLatex */,
+				434A76120274215710C87D7C /* NotesLatexTests */,
+				0E4C103A7ABB4F654A326446 /* Products */,
+			);
+			indentWidth = 2;
+			sourceTree = "<group>";
+			tabWidth = 2;
+			usesTabs = 0;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8CEE461CE3972FD3F99F9F8E /* NotesLatex */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE084A2B2ED2E3C788335A48 /* Build configuration list for PBXNativeTarget "NotesLatex" */;
+			buildPhases = (
+				F80DFF1CBF68CD2835BB5A83 /* Sources */,
+				1823DCD82A038087A64136B6 /* Resources */,
+				9415860EC383F9961C3628CE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NotesLatex;
+			packageProductDependencies = (
+				1197AA6FF2CDF3D3EA6907BC /* SwiftMath */,
+			);
+			productName = NotesLatex;
+			productReference = CFE2EE64AB2EB73533994590 /* Notedown.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A9C87FD282B2B254772C7E02 /* NotesLatexTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 343AD162B52AD5F6B3A1056D /* Build configuration list for PBXNativeTarget "NotesLatexTests" */;
+			buildPhases = (
+				7FCF36BBF73400ED870E22F5 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				576E764CDAC719494956C952 /* PBXTargetDependency */,
+			);
+			name = NotesLatexTests;
+			packageProductDependencies = (
+			);
+			productName = NotesLatexTests;
+			productReference = A35C5D7F672E1199D8DE363B /* NotesLatexTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D660EEE9C4F17FE16F0A8287 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					8CEE461CE3972FD3F99F9F8E = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 6089EA802E9ECEBB92372646 /* Build configuration list for PBXProject "NotesLatex" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C41B6FF7A0964ABAB8FB8A2F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				646FA14E7A5AC5D7EF7152D8 /* XCRemoteSwiftPackageReference "SwiftMath" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0E4C103A7ABB4F654A326446 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8CEE461CE3972FD3F99F9F8E /* NotesLatex */,
+				A9C87FD282B2B254772C7E02 /* NotesLatexTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1823DCD82A038087A64136B6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B52CF083FB5FBC0C7034266 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7FCF36BBF73400ED870E22F5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3DB7891F60B7A3C3A513A2D /* LatexLocatorTests.swift in Sources */,
+				13AA06E58F5A806AE7F6C61B /* MarkdownRulesTests.swift in Sources */,
+				2A7354402FF9DC41C4B0BEA3 /* OutlineReaderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F80DFF1CBF68CD2835BB5A83 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A323854AF231FAF4E1D77949 /* LatexLocator.swift in Sources */,
+				D72744E19F09BDA0AFAC3CE4 /* LatexRenderer.swift in Sources */,
+				F86E1AF7090F1067B77BA80A /* MarkdownFormatter.swift in Sources */,
+				00923E9E04BD1484EE321382 /* MarkdownRules.swift in Sources */,
+				23D77FAA117F683B662933BF /* NotesLatexApp.swift in Sources */,
+				B3D765023806C33BDC5D27A9 /* NotesWatcher.swift in Sources */,
+				6512708BC685481919E79F68 /* OutlinePanel.swift in Sources */,
+				6B241F955C3F2314921397D1 /* OutlineReader.swift in Sources */,
+				DE23F7D45F1F9CCC373B52F2 /* OverlayPanel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		576E764CDAC719494956C952 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8CEE461CE3972FD3F99F9F8E /* NotesLatex */;
+			targetProxy = 7F390EC1983F43344F5F5D0F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0507B976CD6F0EE5ECE14B89 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		095B613D062E501F76ED691A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		141E7B9E9123BC7357738130 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = 7HSDL3YT7P;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidan.NotesLatexTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Notedown.app/Contents/MacOS/Notedown";
+			};
+			name = Debug;
+		};
+		16088E0FF11E6E5627DF45E7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = 325D1205E873EF2D978B570EB90F671EF7AD0475;
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = SHFCNHD3N2;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = 7HSDL3YT7P;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NotesLatex/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidan.NotesLatex;
+				PRODUCT_MODULE_NAME = NotesLatex;
+				PRODUCT_NAME = Notedown;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8FF9BC63FAAA21844F8C6F3C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = 7HSDL3YT7P;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidan.NotesLatexTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Notedown.app/Contents/MacOS/Notedown";
+			};
+			name = Release;
+		};
+		9BE4B545EE2DE02A81BAE245 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = 325D1205E873EF2D978B570EB90F671EF7AD0475;
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = SHFCNHD3N2;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = 7HSDL3YT7P;
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NotesLatex/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidan.NotesLatex;
+				PRODUCT_MODULE_NAME = NotesLatex;
+				PRODUCT_NAME = Notedown;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		343AD162B52AD5F6B3A1056D /* Build configuration list for PBXNativeTarget "NotesLatexTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				141E7B9E9123BC7357738130 /* Debug */,
+				8FF9BC63FAAA21844F8C6F3C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6089EA802E9ECEBB92372646 /* Build configuration list for PBXProject "NotesLatex" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0507B976CD6F0EE5ECE14B89 /* Debug */,
+				095B613D062E501F76ED691A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EE084A2B2ED2E3C788335A48 /* Build configuration list for PBXNativeTarget "NotesLatex" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				16088E0FF11E6E5627DF45E7 /* Debug */,
+				9BE4B545EE2DE02A81BAE245 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		646FA14E7A5AC5D7EF7152D8 /* XCRemoteSwiftPackageReference "SwiftMath" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mgriebling/SwiftMath";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1197AA6FF2CDF3D3EA6907BC /* SwiftMath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 646FA14E7A5AC5D7EF7152D8 /* XCRemoteSwiftPackageReference "SwiftMath" */;
+			productName = SwiftMath;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D660EEE9C4F17FE16F0A8287 /* Project object */;
+}

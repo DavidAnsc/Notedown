@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notedown: markdown, outlines and LaTeX inside Apple Notes</title>
+    <meta name="description" content="A free, open-source menu bar app for macOS. Type markdown in Apple Notes and get real formatting, see a foldable outline of your headings, and preview LaTeX as you write.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/temml@0/dist/temml.min.js" defer></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+        --font-mono: "Martian Mono", ui-monospace, monospace;
+      }
+    </style>
+  </head>
+  <body class="bg-[#fcfcfb] font-sans text-[#1d1d1f] antialiased selection:bg-[#ffcc00]">
+
+    <section class="bg-[linear-gradient(to_bottom,#ffcc00_0,#ffcc00_calc(100%-160px),#fcfcfb_calc(100%-160px))]">
+      <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <a href="#" class="flex items-center gap-2.5 text-lg font-bold tracking-tight">
+          <img src="favicon.svg" alt="" class="size-9">
+          Notedown
+        </a>
+        <nav class="flex items-center gap-1 font-medium">
+          <a href="https://github.com/DavidAnsc/Notedown" class="hidden rounded-full px-4 py-2 hover:bg-[#1d1d1f]/10 focus-visible:outline-2 focus-visible:outline-[#1d1d1f] sm:block">GitHub</a>
+          <a href="https://github.com/DavidAnsc/Notedown/releases/latest" class="rounded-full bg-[#1d1d1f] px-5 py-2 text-white hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">Download</a>
+        </nav>
+      </header>
+
+      <div class="mx-auto max-w-6xl px-6 pt-8 sm:pt-12 lg:pl-24">
+        <div class="relative max-w-4xl">
+          <h1 class="relative text-[44px] leading-[0.98] font-extrabold tracking-[-0.04em] sm:text-7xl lg:text-[88px]">
+            <span aria-hidden="true" class="absolute top-[0.08em] -left-[0.78em] hidden font-mono text-[0.5em] font-normal text-[#1d1d1f]/35 sm:inline">#</span>
+            Markdown, outlines and LaTeX, inside Apple Notes.
+          </h1>
+        </div>
+        <p class="mt-7 max-w-[34rem] text-lg leading-relaxed text-[#1d1d1f]/80 sm:text-xl">
+          Notedown is a small menu bar app for your Mac. Type <code class="font-mono text-[0.85em]">##</code> and get a heading, keep every heading in a foldable outline, and see equations rendered as you write them.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href="https://github.com/DavidAnsc/Notedown/releases/latest" class="inline-flex items-center gap-2.5 rounded-full bg-[#1d1d1f] py-4 pr-7 pl-6 text-lg font-semibold text-white hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+            Download for Mac
+          </a>
+          <a href="https://github.com/DavidAnsc/Notedown" class="font-semibold underline decoration-2 underline-offset-4 hover:decoration-[3px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d1d1f]">Read the source</a>
+        </div>
+        <p class="mt-5 text-[15px] text-[#1d1d1f]/70">Free and open source. Needs macOS 26 or later.</p>
+      </div>
+
+      <!-- Live demo: a note being written, with the outline docked beside it -->
+      <div class="mx-auto mt-14 flex max-w-6xl items-start gap-4 px-3 sm:px-6 lg:mt-16">
+        <div class="min-w-0 flex-1 overflow-hidden rounded-[14px] bg-white shadow-[0_50px_100px_-30px_rgba(110,80,0,0.55),0_0_0_1px_rgba(0,0,0,0.06)]">
+          <div class="flex h-11 items-center gap-2 border-b border-[#ececec] bg-[#f7f7f6] px-4">
+            <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+            <span class="size-3 rounded-full bg-[#febc2e]"></span>
+            <span class="size-3 rounded-full bg-[#28c840]"></span>
+          </div>
+          <div class="flex">
+            <aside class="hidden w-56 shrink-0 border-r border-[#ececec] bg-[#f7f7f6] p-2.5 text-[13px] leading-snug md:block">
+              <div class="rounded-lg bg-[#ffe27a] px-3 py-2.5">
+                <div class="font-semibold">Thermodynamics</div>
+                <div class="text-[#1d1d1f]/60">Now&ensp;Entropy, Free energy</div>
+              </div>
+              <div class="px-3 py-2.5">
+                <div class="font-semibold">Linear algebra</div>
+                <div class="text-[#1d1d1f]/50">Yesterday&ensp;Eigenvalues</div>
+              </div>
+              <div class="px-3 py-2.5">
+                <div class="font-semibold">Trip to Lisbon</div>
+                <div class="text-[#1d1d1f]/50">Friday&ensp;Bookings, Food</div>
+              </div>
+              <div class="px-3 py-2.5">
+                <div class="font-semibold">Reading list</div>
+                <div class="text-[#1d1d1f]/50">Tuesday&ensp;Gödel, Escher, Bach</div>
+              </div>
+            </aside>
+            <div id="demo-editor" aria-label="Example note" class="h-[360px] min-w-0 flex-1 px-6 py-6 text-base leading-[1.7] sm:text-lg transition-opacity duration-300 sm:h-[400px] sm:px-10 sm:py-8"></div>
+          </div>
+        </div>
+
+        <div class="hidden w-52 shrink-0 rounded-[14px] bg-white/95 p-2 text-[13px] shadow-[0_30px_60px_-25px_rgba(110,80,0,0.5),0_0_0_1px_rgba(0,0,0,0.06)] backdrop-blur-xl lg:block">
+          <ul id="demo-outline" aria-label="Outline of the example note" class="min-h-[132px]"></ul>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section aria-labelledby="try-title" class="mx-auto max-w-6xl px-6 pt-20 pb-32 sm:pt-28">
+        <div class="grid gap-12 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+          <div>
+            <h2 id="try-title" class="text-5xl leading-[1] font-extrabold tracking-[-0.04em] sm:text-6xl">Now you type.</h2>
+            <p class="mt-6 text-lg leading-relaxed text-[#1d1d1f]/75">This note behaves like Apple Notes with Notedown running. Start a line with a <code class="font-mono text-[0.85em]">#</code>, wrap a word in stars, or put some LaTeX between dollar signs.</p>
+            <p class="mt-8 text-[15px] font-semibold">Or tap one to type it for you</p>
+            <div id="try-snippets" class="mt-3 flex flex-wrap gap-2">
+              <button type="button" data-snippet="# Groceries" class="rounded-lg bg-[#f1f0ec] px-3 py-2 font-mono text-[13px] hover:bg-[#ffcc00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]"># Title</button>
+              <button type="button" data-snippet="## This week" class="rounded-lg bg-[#f1f0ec] px-3 py-2 font-mono text-[13px] hover:bg-[#ffcc00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">## Heading</button>
+              <button type="button" data-snippet="### Monday" class="rounded-lg bg-[#f1f0ec] px-3 py-2 font-mono text-[13px] hover:bg-[#ffcc00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">### Subheading</button>
+              <button type="button" data-snippet="> Less, but better" class="rounded-lg bg-[#f1f0ec] px-3 py-2 font-mono text-[13px] hover:bg-[#ffcc00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">&gt; Quote</button>
+              <button type="button" data-snippet="Do **one** thing" class="rounded-lg bg-[#f1f0ec] px-3 py-2 font-mono text-[13px] hover:bg-[#ffcc00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">**bold**</button>
+              <button type="button" data-snippet="It was *very* late" class="rounded-lg bg-[#f1f0ec] px-3 py-2 font-mono text-[13px] hover:bg-[#ffcc00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">*italic*</button>
+              <button type="button" data-snippet="~~Buy milk~~" class="rounded-lg bg-[#f1f0ec] px-3 py-2 font-mono text-[13px] hover:bg-[#ffcc00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">~~strike~~</button>
+              <button type="button" data-snippet="$e^{i\pi} + 1 = 0$" class="rounded-lg bg-[#f1f0ec] px-3 py-2 font-mono text-[13px] hover:bg-[#ffcc00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">$e^{i\pi}+1=0$</button>
+              <button type="button" data-snippet="$\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$" class="rounded-lg bg-[#f1f0ec] px-3 py-2 font-mono text-[13px] hover:bg-[#ffcc00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">$\sum 1/n^2$</button>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div id="try-note" class="min-w-0 flex-1 cursor-text rounded-[14px] bg-white shadow-[0_30px_70px_-35px_rgba(0,0,0,0.35),0_0_0_1px_rgba(0,0,0,0.07)] focus-within:shadow-[0_30px_70px_-35px_rgba(0,0,0,0.35),0_0_0_2px_#ffcc00]">
+              <div class="flex h-11 items-center justify-between border-b border-[#ececec] px-4">
+                <div class="flex gap-2">
+                  <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+                  <span class="size-3 rounded-full bg-[#febc2e]"></span>
+                  <span class="size-3 rounded-full bg-[#28c840]"></span>
+                </div>
+                <button id="try-clear" type="button" class="rounded-md px-2 py-1 text-[13px] text-[#1d1d1f]/55 hover:bg-[#f1f0ec] hover:text-[#1d1d1f] focus-visible:outline-2 focus-visible:outline-[#1d1d1f]">Clear note</button>
+              </div>
+              <div id="try-lines" class="min-h-[280px] sm:min-h-[420px] px-6 py-6 text-lg leading-[1.7] sm:px-10 sm:py-8"></div>
+            </div>
+            <div class="hidden w-48 shrink-0 rounded-[14px] bg-white p-2 text-[13px] shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35),0_0_0_1px_rgba(0,0,0,0.07)] xl:block">
+              <ul id="try-outline" aria-label="Outline of your note" class="min-h-[40px]"></ul>
+              <p id="try-outline-empty" class="px-2 py-1.5 text-[#1d1d1f]/45">Headings show up here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="menu-title" class="bg-[#ffcc00]">
+        <div class="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 lg:grid-cols-2 lg:gap-20 lg:py-28">
+          <div aria-hidden="true" class="mx-auto w-full max-w-md select-none">
+            <div class="flex h-8 items-center justify-end gap-4 rounded-t-xl bg-[#1d1d1f]/10 px-4 text-[13px] font-medium">
+              <span class="grid h-6 place-items-center rounded-md bg-[#1d1d1f]/15 px-2 font-mono text-xs">#</span>
+              <span>Sun 13 Dec</span>
+              <span>9:41</span>
+            </div>
+            <div class="mt-1.5 ml-auto w-[19rem] rounded-xl bg-white/85 p-1.5 text-[13px] shadow-[0_24px_60px_-20px_rgba(90,60,0,0.55),0_0_0_1px_rgba(0,0,0,0.08)] backdrop-blur-xl">
+              <div class="flex items-center gap-2 rounded-md px-2.5 py-1"><span class="w-3 text-[11px]">✓</span>Show LaTeX previews</div>
+              <div class="flex items-center gap-2 rounded-md px-2.5 py-1"><span class="w-3 text-[11px]">✓</span>Convert markdown to formatting</div>
+              <div class="flex items-center gap-2 rounded-md px-2.5 py-1"><span class="w-3 text-[11px]">✓</span>Show outline of titles</div>
+              <div class="flex items-center gap-2 rounded-md px-2.5 py-1"><span class="w-3 text-[11px]">✓</span>Open at login</div>
+              <div class="mx-2.5 my-1 h-px bg-[#1d1d1f]/10"></div>
+              <div class="flex items-center gap-2 px-2.5 py-1 text-[#1d1d1f]/45"><span class="w-3"></span>Accessibility access granted</div>
+              <div class="mx-2.5 my-1 h-px bg-[#1d1d1f]/10"></div>
+              <div class="flex items-center gap-2 rounded-md bg-[#1d1d1f]/[0.07] px-2.5 py-1"><span class="w-3"></span>Quit Notedown<span class="ml-auto text-[#1d1d1f]/45">⌘Q</span></div>
+            </div>
+          </div>
+
+          <div>
+            <h2 id="menu-title" class="text-5xl leading-[1] font-extrabold tracking-[-0.04em] sm:text-6xl">One menu. Nothing else.</h2>
+            <p class="mt-6 max-w-md text-lg leading-relaxed text-[#1d1d1f]/80">No Dock icon, no account, no network. Notedown reads the open note on your Mac and switches each part on or off from the menu bar. The whole app is about 1,300 lines of Swift on GitHub.</p>
+            <a href="https://github.com/DavidAnsc/Notedown/releases/latest" class="mt-9 inline-flex items-center gap-2.5 rounded-full bg-[#1d1d1f] py-4 pr-7 pl-6 text-lg font-semibold text-white hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+              Download for Mac
+            </a>
+            <p class="mt-5 max-w-md text-[15px] leading-relaxed text-[#1d1d1f]/75">Move it to Applications, open it, and allow Accessibility access when your Mac asks. Needs macOS 26 or later, with Notes set to English.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-[#1d1d1f]/60 sm:flex-row sm:justify-between">
+      <span>Notedown is not affiliated with Apple.</span>
+      <a href="https://github.com/DavidAnsc/Notedown" class="hover:text-[#1d1d1f]">Source on GitHub</a>
+    </footer>
+
+    <script>
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function sleep(ms) {
+        return new Promise(function (resolve) {
+          setTimeout(resolve, reduceMotion ? 0 : ms);
+        });
+      }
+
+      // Hero demo: a note writes itself.
+
+      const editor = document.getElementById("demo-editor");
+      const outline = document.getElementById("demo-outline");
+
+      const lineStyles = {
+        body: "relative",
+        title: "relative text-[28px] sm:text-[34px] font-bold leading-tight tracking-tight",
+        heading: "relative mt-4 text-[21px] sm:text-[24px] font-bold",
+        subheading: "relative mt-2 text-lg sm:text-xl font-semibold"
+      };
+
+      const boltzmann = "<math display=\"block\"><mi>S</mi><mo>=</mo><msub><mi>k</mi><mi>B</mi></msub><mspace width=\"0.17em\"></mspace><mi>ln</mi><mspace width=\"0.17em\"></mspace><mi mathvariant=\"normal\">Ω</mi></math>";
+
+      const script = [
+        { outlineLevel: 0, segments: [{ kind: "marker", raw: "# ", style: "title" }, { kind: "text", raw: "Thermodynamics" }] },
+        { outlineLevel: 1, segments: [{ kind: "marker", raw: "## ", style: "heading" }, { kind: "text", raw: "Entropy" }] },
+        { segments: [{ kind: "text", raw: "In an isolated system it " }, { kind: "bold", raw: "**never**" }, { kind: "text", raw: " goes down." }] },
+        { segments: [{ kind: "text", raw: "Boltzmann wrote it as " }, { kind: "math", raw: "$S = k_B \\ln \\Omega$" }] },
+        { outlineLevel: 1, segments: [{ kind: "marker", raw: "## ", style: "heading" }, { kind: "text", raw: "Free energy" }] },
+        { outlineLevel: 2, segments: [{ kind: "marker", raw: "### ", style: "subheading" }, { kind: "text", raw: "Gibbs" }] }
+      ];
+
+      const caret = document.createElement("span");
+      caret.className = "ml-px inline-block h-[1.05em] w-[2px] translate-y-[0.15em] animate-pulse bg-[#e0a800]";
+
+      let demoBubble = null;
+
+      async function type(node, text, delay) {
+        if (reduceMotion) {
+          node.textContent += text;
+          return;
+        }
+        for (const character of text) {
+          node.textContent += character;
+          await sleep(delay + Math.random() * delay);
+        }
+      }
+
+      function addOutlineItem(title, level) {
+        outline.querySelectorAll("li").forEach(function (item) {
+          item.classList.remove("bg-[#ffcc00]/30");
+        });
+        const item = document.createElement("li");
+        item.textContent = title;
+        item.style.paddingLeft = (8 + level * 14) + "px";
+        item.className = "rounded-md py-1.5 pr-2 bg-[#ffcc00]/30 " + (level === 0 ? "font-semibold" : "text-[#1d1d1f]/80");
+        outline.append(item);
+      }
+
+      async function playLine(line) {
+        if (demoBubble) {
+          demoBubble.remove();
+          demoBubble = null;
+        }
+        const paragraph = document.createElement("p");
+        paragraph.className = lineStyles.body;
+        editor.append(paragraph);
+        let title = "";
+        for (const segment of line.segments) {
+          const span = document.createElement("span");
+          if (segment.kind === "marker") {
+            span.className = "text-[#1d1d1f]/45";
+          }
+          paragraph.append(span, caret);
+          await type(span, segment.raw, 45);
+          if (segment.kind === "marker") {
+            await sleep(260);
+            span.remove();
+            paragraph.className = lineStyles[segment.style];
+          } else if (segment.kind === "bold") {
+            await sleep(200);
+            span.textContent = segment.raw.slice(2, -2);
+            span.className = "font-bold";
+          } else if (segment.kind === "math") {
+            demoBubble = document.createElement("div");
+            demoBubble.className = "absolute top-full left-0 z-10 mt-3 w-max rounded-2xl bg-white/80 px-5 py-3 text-2xl shadow-[0_16px_40px_-10px_rgba(0,0,0,0.3),0_0_0_1px_rgba(0,0,0,0.06)] backdrop-blur-xl sm:left-44 sm:px-6 sm:py-4 sm:text-[32px]";
+            demoBubble.innerHTML = boltzmann;
+            paragraph.append(demoBubble);
+            await sleep(2400);
+          }
+          if (segment.kind === "text") {
+            title += segment.raw;
+          }
+        }
+        if (line.outlineLevel !== undefined) {
+          addOutlineItem(title, line.outlineLevel);
+        }
+        await sleep(500);
+      }
+
+      async function playDemo() {
+        while (true) {
+          editor.replaceChildren();
+          outline.replaceChildren();
+          editor.classList.remove("opacity-0");
+          for (const line of script) {
+            await playLine(line);
+          }
+          if (reduceMotion) {
+            caret.remove();
+            return;
+          }
+          await sleep(3500);
+          editor.classList.add("opacity-0");
+          await sleep(400);
+        }
+      }
+
+      playDemo();
+
+      // Playground: the same rules as the app, on a note the visitor types in.
+
+      const tryNote = document.getElementById("try-note");
+      const tryLines = document.getElementById("try-lines");
+      const tryOutline = document.getElementById("try-outline");
+      const tryOutlineEmpty = document.getElementById("try-outline-empty");
+
+      const blockRules = [["```", "code"], ["### ", "subheading"], ["## ", "heading"], ["# ", "title"], ["> ", "quote"]];
+      const headingLevels = { title: 0, heading: 1, subheading: 2 };
+
+      const playStyles = {
+        body: "",
+        title: "text-[30px] sm:text-[34px] font-bold leading-tight tracking-tight",
+        heading: "mt-3 text-[22px] sm:text-[24px] font-bold",
+        subheading: "mt-2 text-xl font-semibold",
+        quote: "border-l-[3px] border-[#ffcc00] pl-4 text-[#1d1d1f]/80",
+        code: "rounded-md bg-[#f4f3ef] px-3 font-mono text-[15px]"
+      };
+
+      const inlineRules = [
+        { pattern: /\*\*([^*]+)\*\*/, className: "font-bold" },
+        { pattern: /__([^_]+)__/, className: "font-bold" },
+        { pattern: /~~([^~]+)~~/, className: "line-through" },
+        { pattern: /(?<![*\w])\*([^*\s][^*]*)\*(?!\*)/, className: "italic" },
+        { pattern: /(?<![_\w])_([^_\s][^_]*)_(?![_\w])/, className: "italic" }
+      ];
+
+      let activeInput = null;
+      let mathBubble = null;
+      let isTypingSnippet = false;
+
+      function setLineStyle(line, style) {
+        line.dataset.style = style;
+        line.className = "relative flex flex-wrap items-baseline whitespace-pre-wrap " + playStyles[style];
+      }
+
+      function createLine(style, afterLine) {
+        const line = document.createElement("div");
+        setLineStyle(line, style);
+        if (afterLine) {
+          afterLine.after(line);
+        } else {
+          tryLines.append(line);
+        }
+        return line;
+      }
+
+      function addSpan(line, text, className) {
+        const span = document.createElement("span");
+        span.textContent = text;
+        span.className = className || "";
+        const input = line.querySelector("input");
+        line.insertBefore(span, input);
+      }
+
+      function attachInput(line, value, placeholder) {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = value;
+        input.placeholder = placeholder || "";
+        input.spellcheck = false;
+        input.autocomplete = "off";
+        input.setAttribute("aria-label", "Line of the note");
+        input.className = "min-w-[2ch] flex-1 bg-transparent outline-none placeholder:text-[#1d1d1f]/35";
+        input.addEventListener("input", handleInput);
+        input.addEventListener("keydown", handleKeydown);
+        input.addEventListener("keyup", updateMath);
+        input.addEventListener("click", updateMath);
+        line.append(input);
+        activeInput = input;
+        return input;
+      }
+
+      function hideMath() {
+        if (mathBubble) {
+          mathBubble.remove();
+          mathBubble = null;
+        }
+      }
+
+      function findExpression(value, caretIndex) {
+        const before = value.slice(0, caretIndex);
+        const dollars = (before.match(/\$/g) || []).length;
+        if (dollars % 2 === 1) {
+          const start = before.lastIndexOf("$") + 1;
+          const end = value.indexOf("$", caretIndex);
+          return value.slice(start, end === -1 ? value.length : end);
+        }
+        if (dollars > 0 && before.endsWith("$")) {
+          const start = before.lastIndexOf("$", before.length - 2) + 1;
+          return before.slice(start, before.length - 1);
+        }
+        return "";
+      }
+
+      function updateMath() {
+        const input = activeInput;
+        const expression = findExpression(input.value, input.selectionStart).trim();
+        if (!expression || !window.temml) {
+          hideMath();
+          return;
+        }
+        if (!mathBubble) {
+          mathBubble = document.createElement("div");
+          mathBubble.className = "pointer-events-none absolute top-full left-0 z-10 mt-2 w-max max-w-full overflow-hidden rounded-2xl bg-white/85 px-5 py-3 text-[26px] leading-normal shadow-[0_16px_40px_-10px_rgba(0,0,0,0.3),0_0_0_1px_rgba(0,0,0,0.06)] backdrop-blur-xl";
+        }
+        input.parentElement.append(mathBubble);
+        mathBubble.innerHTML = temml.renderToString(expression, { displayMode: true, throwOnError: false });
+      }
+
+      function refreshOutline() {
+        tryOutline.replaceChildren();
+        const activeLine = activeInput.parentElement;
+        let currentItem = null;
+        let isPastActive = false;
+        for (const line of tryLines.children) {
+          const level = headingLevels[line.dataset.style];
+          if (level !== undefined) {
+            const item = document.createElement("li");
+            item.textContent = line.textContent + (line.querySelector("input")?.value || "") || "\u00a0";
+            item.style.paddingLeft = (8 + level * 14) + "px";
+            item.className = "rounded-md py-1.5 pr-2 " + (level === 0 ? "font-semibold" : "text-[#1d1d1f]/80");
+            tryOutline.append(item);
+            if (!isPastActive) {
+              currentItem = item;
+            }
+          }
+          if (line === activeLine) {
+            isPastActive = true;
+          }
+        }
+        if (currentItem) {
+          currentItem.classList.add("bg-[#ffcc00]/30");
+        }
+        tryOutlineEmpty.hidden = tryOutline.children.length > 0;
+      }
+
+      function findInline(text) {
+        let found = null;
+        for (const rule of inlineRules) {
+          const match = text.match(rule.pattern);
+          if (match && (!found || match.index < found.match.index)) {
+            found = { match: match, rule: rule };
+          }
+        }
+        return found;
+      }
+
+      function handleInput() {
+        const input = activeInput;
+        const line = input.parentElement;
+        const value = input.value;
+        input.placeholder = "";
+        if (line.dataset.style === "body" && !line.querySelector("span")) {
+          const rule = blockRules.find(function (entry) {
+            return value.startsWith(entry[0]);
+          });
+          if (rule) {
+            input.value = value.slice(rule[0].length);
+            setLineStyle(line, rule[1]);
+          }
+        }
+        const dollars = (input.value.match(/\$/g) || []).length;
+        if (dollars % 2 === 0 && line.dataset.style !== "code") {
+          let found = findInline(input.value);
+          while (found) {
+            const before = input.value.slice(0, found.match.index);
+            if (before) {
+              addSpan(line, before);
+            }
+            addSpan(line, found.match[1], found.rule.className);
+            input.value = input.value.slice(found.match.index + found.match[0].length);
+            input.setSelectionRange(input.value.length, input.value.length);
+            found = findInline(input.value);
+          }
+        }
+        updateMath();
+        refreshOutline();
+      }
+
+      function commitLine() {
+        const input = activeInput;
+        const line = input.parentElement;
+        if (input.value) {
+          addSpan(line, input.value);
+        }
+        if (!line.textContent) {
+          line.append("​");
+        }
+        input.remove();
+        hideMath();
+        const nextLine = createLine("body", line);
+        attachInput(nextLine, "").focus();
+        refreshOutline();
+      }
+
+      function handleKeydown(event) {
+        const input = activeInput;
+        const line = input.parentElement;
+        if (event.key === "Enter") {
+          event.preventDefault();
+          commitLine();
+          return;
+        }
+        if (event.key !== "Backspace" || input.selectionStart !== 0 || input.selectionEnd !== 0) {
+          return;
+        }
+        event.preventDefault();
+        const spans = line.querySelectorAll("span");
+        if (spans.length > 0) {
+          const last = spans[spans.length - 1];
+          const length = last.textContent.length;
+          input.value = last.textContent + input.value;
+          last.remove();
+          input.setSelectionRange(length, length);
+        } else if (line.dataset.style !== "body") {
+          setLineStyle(line, "body");
+        } else if (line.previousElementSibling) {
+          const previous = line.previousElementSibling;
+          const value = input.value;
+          line.remove();
+          [...previous.childNodes].filter(function (node) {
+            return node.textContent === "\u200b";
+          }).forEach(function (node) {
+            node.remove();
+          });
+          const merged = attachInput(previous, value);
+          merged.focus();
+          merged.setSelectionRange(0, 0);
+        }
+        updateMath();
+        refreshOutline();
+      }
+
+      function resetNote() {
+        tryLines.replaceChildren();
+        hideMath();
+        const title = createLine("title");
+        addSpan(title, "Scratch pad");
+        const body = createLine("body");
+        attachInput(body, "", "Try ## and a space");
+        refreshOutline();
+      }
+
+      async function typeSnippet(snippet) {
+        if (isTypingSnippet) {
+          return;
+        }
+        isTypingSnippet = true;
+        const line = activeInput.parentElement;
+        if (activeInput.value || line.querySelector("span") || line.dataset.style !== "body") {
+          commitLine();
+        }
+        activeInput.focus();
+        for (const character of snippet) {
+          activeInput.value += character;
+          activeInput.setSelectionRange(activeInput.value.length, activeInput.value.length);
+          handleInput();
+          await sleep(28);
+        }
+        isTypingSnippet = false;
+      }
+
+      tryNote.addEventListener("click", function (event) {
+        if (event.target.tagName !== "INPUT" && event.target.tagName !== "BUTTON") {
+          activeInput.focus();
+        }
+      });
+
+      document.getElementById("try-clear").addEventListener("click", function () {
+        resetNote();
+        activeInput.focus();
+      });
+
+      document.querySelectorAll("[data-snippet]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          typeSnippet(button.dataset.snippet);
+        });
+      });
+
+      resetNote();
+    </script>
+  </body>
+</html>
