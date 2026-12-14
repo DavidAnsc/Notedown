@@ -47,7 +47,7 @@
 		BD41AAECBA0B1C0EA2557B0D /* MarkdownRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownRules.swift; sourceTree = "<group>"; };
 		BD8919DAED39DD6E2B2A49AD /* LatexRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatexRenderer.swift; sourceTree = "<group>"; };
 		CA3C86FAC05CF06D687E1DD2 /* NotesLatexApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesLatexApp.swift; sourceTree = "<group>"; };
-		CFE2EE64AB2EB73533994590 /* Notedown.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Notedown.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFE2EE64AB2EB73533994590 /* NotesLatex.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NotesLatex.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DAD2A1E7EC5B07B0B961190D /* OverlayPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayPanel.swift; sourceTree = "<group>"; };
 		E32958FE3C4A093E832AEDEE /* MarkdownFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownFormatter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -67,7 +67,7 @@
 		0E4C103A7ABB4F654A326446 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CFE2EE64AB2EB73533994590 /* Notedown.app */,
+				CFE2EE64AB2EB73533994590 /* NotesLatex.app */,
 				A35C5D7F672E1199D8DE363B /* NotesLatexTests.xctest */,
 			);
 			name = Products;
@@ -133,7 +133,7 @@
 				1197AA6FF2CDF3D3EA6907BC /* SwiftMath */,
 			);
 			productName = NotesLatex;
-			productReference = CFE2EE64AB2EB73533994590 /* Notedown.app */;
+			productReference = CFE2EE64AB2EB73533994590 /* NotesLatex.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A9C87FD282B2B254772C7E02 /* NotesLatexTests */ = {
@@ -364,7 +364,6 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 7HSDL3YT7P;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -386,7 +385,6 @@
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = SHFCNHD3N2;
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 7HSDL3YT7P;
 				ENABLE_APP_SANDBOX = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = NotesLatex/Info.plist;
@@ -407,7 +405,6 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 7HSDL3YT7P;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -425,18 +422,20 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = 325D1205E873EF2D978B570EB90F671EF7AD0475;
+				CODE_SIGN_IDENTITY = 9082805EFD6ABFA049E6089E20FE2C5491EE66FE;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = SHFCNHD3N2;
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 7HSDL3YT7P;
+				DEVELOPMENT_TEAM = 7HSDL3YT7P;
 				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = NotesLatex/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				PRODUCT_BUNDLE_IDENTIFIER = com.davidan.NotesLatex;
 				PRODUCT_MODULE_NAME = NotesLatex;
 				PRODUCT_NAME = Notedown;
